@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure password manager with MongoDB backend">
+  <meta name="theme-color" content="#667eea">
+
+  <title>Vault - Secure Password Manager</title>
+
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Prevent caching -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Setup Screen - ONE TIME ONLY -->
+    <div id="setup-screen" class="screen auth-screen">
+      <div class="auth-card glass-strong">
+        <div class="auth-logo">
+          <div class="logo-icon">🔐</div>
+        </div>
+
+        <h1 class="auth-title">Welcome to Vault</h1>
+        <p class="auth-subtitle">Create your master password to begin</p>
+
+        <div class="auth-warning">
+          ⚠️ <strong>Important:</strong> This master password can <strong>NEVER be changed</strong>. Choose wisely and remember it. If forgotten, all data will be lost forever.
+        </div>
+
+        <form id="setup-form">
+          <div class="form-group">
+            <label for="setup-password" class="form-label">Master Password</label>
+            <input
+              type="password"
+              id="setup-password"
+              class="form-input"
+              placeholder="Create a strong master password"
+              minlength="8"
+              required
+              autocomplete="new-password"
+            >
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-fill"></div>
+              </div>
+              <span class="strength-text">Weak</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="setup-confirm" class="form-label">Confirm Password</label>
+            <input
+              type="password"
+              id="setup-confirm"
+              class="form-input"
+              placeholder="Re-enter your password"
+              minlength="8"
+              required
+              autocomplete="new-password"
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            🚀 Create Master Password (Cannot Be Changed)
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen auth-screen">
+      <div class="auth-card glass-strong">
+        <div class="auth-logo">
+          <div class="logo-icon">🔓</div>
+        </div>
+
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Enter your master password to unlock</p>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-password" class="form-label">Master Password</label>
+            <input
+              type="password"
+              id="login-password"
+              class="form-input"
+              placeholder="Enter your master password"
+              required
+              autocomplete="current-password"
+              autofocus
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            🔓 Unlock
+          </button>
+        </form>
+
+        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+          ⚠️ Password cannot be reset. If forgotten, all data is lost.
+        </p>
+      </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="screen dashboard-screen">
+      <header class="app-header">
+        <div class="app-logo">
+          <div class="logo-small">🔐</div>
+          <h1 class="app-title">Vault</h1>
+        </div>
+        <div class="header-actions">
+          <button id="lock-btn" class="btn btn-secondary" title="Lock App">
+            🔒 Lock
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-container">
+        <div class="dashboard-header">
+          <h2 class="dashboard-title">Your Secure Vault</h2>
+          <p class="dashboard-subtitle">All your passwords, encrypted and safe</p>
+        </div>
+
+        <div class="dashboard-controls">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Search your passwords..."
+              autocomplete="off"
+            >
+          </div>
+          <button id="add-entry-btn" class="btn btn-primary">
+            ➕ Add Password
+          </button>
+        </div>
+
+        <div id="entries-container"></div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Entry Modal (Add/Edit) -->
+  <div id="entry-modal" class="modal-overlay">
+    <div class="modal glass-strong">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Add New Password</h2>
+        <button id="close-modal" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <form id="entry-form">
+        <div class="form-group">
+          <label for="entry-title" class="form-label">Title *</label>
+          <input
+            type="text"
+            id="entry-title"
+            class="form-input"
+            placeholder="e.g., GitHub Account"
+            maxlength="100"
+            required
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="entry-username" class="form-label">Username / Email (Optional)</label>
+          <input
+            type="text"
+            id="entry-username"
+            class="form-input"
+            placeholder="e.g., user@example.com"
+            maxlength="200"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="entry-password" class="form-label">Password / Key *</label>
+          <input
+            type="text"
+            id="entry-password"
+            class="form-input"
+            placeholder="Enter password or API key"
+            maxlength="500"
+            required
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="entry-link" class="form-label">Link (Optional)</label>
+          <input
+            type="url"
+            id="entry-link"
+            class="form-input"
+            placeholder="https://example.com"
+            autocomplete="off"
+          >
+          <small class="text-muted" style="font-size: 0.85rem; color: var(--text-muted);">
+            Must start with http:// or https://
+          </small>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('close-modal').click()">
+            Cancel
+          </button>
+          <button type="submit" id="save-entry-btn" class="btn btn-primary">
+            💾 Save Password
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/crypto.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
