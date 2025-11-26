@@ -66,3 +66,4 @@ temp/
 
 # Optional: Screenshots
 assets/screenshots/
+.vercel

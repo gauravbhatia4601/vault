@@ -23,6 +23,25 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: Date.now,
     immutable: true
+  },
+  // WebAuthn Credentials
+  webAuthnCredentials: [{
+    id: String,
+    publicKey: String, // Base64 encoded
+    counter: Number,
+    transports: [String],
+    deviceType: String,
+    backedUp: Boolean,
+    // Encrypted master key for this credential (encrypted with credential-specific key)
+    encryptedMasterKey: {
+      data: String, // Base64 encrypted key
+      iv: String,   // Base64 IV
+      salt: String  // Base64 salt for key derivation
+    }
+  }],
+  currentChallenge: {
+    type: String,
+    select: false // Don't return by default
   }
 }, {
   timestamps: true

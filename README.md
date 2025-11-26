@@ -95,9 +95,9 @@ The app will be available at: **http://localhost:3000**
 ```
 Client Side:
   User Password
-      ↓
+    ↓
   PBKDF2 (100k iterations + salt)
-      ↓
+    ↓
   AES-256-GCM Encryption
       ↓
   Encrypted Data
@@ -106,7 +106,7 @@ Server Side:
   Master Password
       ↓
   bcrypt hashing (12 rounds)
-      ↓
+    ↓
   MongoDB Storage
 ```
 

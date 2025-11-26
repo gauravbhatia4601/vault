@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Secure password manager with MongoDB backend">
-  <meta name="theme-color" content="#667eea">
+  <meta name="theme-color" content="#ffffff">
 
   <title>Vault - Secure Password Manager</title>
 
@@ -15,6 +16,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
 </head>
+
 <body>
   <div class="app-container">
 
@@ -25,25 +27,19 @@
           <div class="logo-icon">🔐</div>
         </div>
 
-        <h1 class="auth-title">Welcome to Vault</h1>
+        <h1 class="auth-title">Welcome to Vault Team!</h1>
         <p class="auth-subtitle">Create your master password to begin</p>
 
         <div class="auth-warning">
-          ⚠️ <strong>Important:</strong> This master password can <strong>NEVER be changed</strong>. Choose wisely and remember it. If forgotten, all data will be lost forever.
+          ⚠️ <strong>Important:</strong> This master password can <strong>NEVER be changed</strong>. Choose wisely and
+          remember it. If forgotten, all data will be lost forever.
         </div>
 
         <form id="setup-form">
           <div class="form-group">
             <label for="setup-password" class="form-label">Master Password</label>
-            <input
-              type="password"
-              id="setup-password"
-              class="form-input"
-              placeholder="Create a strong master password"
-              minlength="8"
-              required
-              autocomplete="new-password"
-            >
+            <input type="password" id="setup-password" class="form-input" placeholder="Create a strong master password"
+              minlength="8" required autocomplete="new-password">
             <div class="password-strength">
               <div class="strength-bar">
                 <div class="strength-fill"></div>
@@ -54,15 +50,8 @@
 
           <div class="form-group">
             <label for="setup-confirm" class="form-label">Confirm Password</label>
-            <input
-              type="password"
-              id="setup-confirm"
-              class="form-input"
-              placeholder="Re-enter your password"
-              minlength="8"
-              required
-              autocomplete="new-password"
-            >
+            <input type="password" id="setup-confirm" class="form-input" placeholder="Re-enter your password"
+              minlength="8" required autocomplete="new-password">
           </div>
 
           <button type="submit" class="btn btn-primary btn-block">
@@ -75,35 +64,35 @@
     <!-- Login Screen -->
     <div id="login-screen" class="screen auth-screen">
       <div class="auth-card glass-strong">
-        <div class="auth-logo">
+        <!-- <div class="auth-logo">
           <div class="logo-icon">🔓</div>
-        </div>
+        </div> -->
 
-        <h1 class="auth-title">Welcome Back</h1>
-        <p class="auth-subtitle">Enter your master password to unlock</p>
+        <h1 class="auth-title">Welcome Back Team!</h1>
+        <!-- <p class="auth-subtitle">Enter your master password to unlock</p> -->
 
         <form id="login-form">
           <div class="form-group">
             <label for="login-password" class="form-label">Master Password</label>
-            <input
-              type="password"
-              id="login-password"
-              class="form-input"
-              placeholder="Enter your master password"
-              required
-              autocomplete="current-password"
-              autofocus
-            >
+            <input type="password" id="login-password" class="form-input" placeholder="Enter your master password"
+              required autocomplete="current-password" autofocus>
           </div>
 
           <button type="submit" class="btn btn-primary btn-block">
             🔓 Unlock
           </button>
+
+          <div id="biometric-container" style="text-align: center; margin-top: 1rem; display: none;border: 1px solid #0f182c; padding: 0.5rem 1rem; border-radius: 8px; display: inline-block;">
+            <a href="#" id="biometric-retry-link"
+              style="color: #0f182c; text-decoration: none; font-size: 0.9rem;">
+              👆 Use Biometrics
+            </a>
+          </div>
         </form>
 
-        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+        <!-- <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
           ⚠️ Password cannot be reset. If forgotten, all data is lost.
-        </p>
+        </p> -->
       </div>
     </div>
 
@@ -115,6 +104,9 @@
           <h1 class="app-title">Vault</h1>
         </div>
         <div class="header-actions">
+          <button id="settings-btn" class="btn btn-secondary" title="Settings" style="margin-right: 0.5rem;">
+            ⚙️
+          </button>
           <button id="lock-btn" class="btn btn-secondary" title="Lock App">
             🔒 Lock
           </button>
@@ -130,13 +122,8 @@
         <div class="dashboard-controls">
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input
-              type="text"
-              id="search-input"
-              class="search-input"
-              placeholder="Search your passwords..."
-              autocomplete="off"
-            >
+            <input type="text" id="search-input" class="search-input" placeholder="Search your passwords..."
+              autocomplete="off">
           </div>
           <button id="add-entry-btn" class="btn btn-primary">
             ➕ Add Password
@@ -160,51 +147,25 @@
       <form id="entry-form">
         <div class="form-group">
           <label for="entry-title" class="form-label">Title *</label>
-          <input
-            type="text"
-            id="entry-title"
-            class="form-input"
-            placeholder="e.g., GitHub Account"
-            maxlength="100"
-            required
-            autocomplete="off"
-          >
+          <input type="text" id="entry-title" class="form-input" placeholder="e.g., GitHub Account" maxlength="100"
+            required autocomplete="off">
         </div>
 
         <div class="form-group">
           <label for="entry-username" class="form-label">Username / Email (Optional)</label>
-          <input
-            type="text"
-            id="entry-username"
-            class="form-input"
-            placeholder="e.g., user@example.com"
-            maxlength="200"
-            autocomplete="off"
-          >
+          <input type="text" id="entry-username" class="form-input" placeholder="e.g., user@example.com" maxlength="200"
+            autocomplete="off">
         </div>
 
         <div class="form-group">
           <label for="entry-password" class="form-label">Password / Key *</label>
-          <input
-            type="text"
-            id="entry-password"
-            class="form-input"
-            placeholder="Enter password or API key"
-            maxlength="500"
-            required
-            autocomplete="off"
-          >
+          <input type="text" id="entry-password" class="form-input" placeholder="Enter password or API key"
+            maxlength="500" required autocomplete="off">
         </div>
 
         <div class="form-group">
           <label for="entry-link" class="form-label">Link (Optional)</label>
-          <input
-            type="url"
-            id="entry-link"
-            class="form-input"
-            placeholder="https://example.com"
-            autocomplete="off"
-          >
+          <input type="url" id="entry-link" class="form-input" placeholder="https://example.com" autocomplete="off">
           <small class="text-muted" style="font-size: 0.85rem; color: var(--text-muted);">
             Must start with http:// or https://
           </small>
@@ -221,10 +182,43 @@
       </form>
     </div>
   </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal glass-strong">
+      <div class="modal-header">
+        <h2 class="modal-title">Settings</h2>
+        <button id="close-settings" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body" style="padding: 1.5rem;">
+        <div class="setting-item" style="margin-bottom: 1.5rem;">
+          <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem;">Biometric Authentication</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">
+            Enable Touch ID, Face ID, or Fingerprint for faster login.
+          </p>
+          <button id="enable-biometrics-btn" class="btn btn-primary btn-block">
+            👆 Enable Biometric Login
+          </button>
+          <p id="biometric-status" style="margin-top: 0.5rem; font-size: 0.85rem; text-align: center;"></p>
+        </div>
+
+        <div id="credentials-section" style="border-top: 1px solid var(--border); padding-top: 1.5rem; display: none;">
+          <h3 style="margin-bottom: 0.5rem; font-size: 1rem;">Registered Devices</h3>
+          <div id="credentials-list" style="margin-bottom: 1rem;">
+            <!-- Credentials will be listed here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Scripts -->
+  <script src="/js/simplewebauthn-browser.min.js"></script>
   <script src="/js/crypto.js"></script>
   <script src="/js/api.js"></script>
   <script src="/js/app.js"></script>
 </body>
+
 </html>
